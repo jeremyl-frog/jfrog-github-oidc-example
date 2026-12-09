@@ -1,4 +1,4 @@
-version: 2 # sub-prefix-doublestar
+version: 2 # customer-shaped-prefix-star
 registries:
   jfrog-maven:
     type: maven-repository
