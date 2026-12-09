@@ -10,7 +10,7 @@ jobs:
   claims:
     runs-on: ubuntu-latest
     steps:
-      - name: Print decoded GitHub OIDC claims
+      - name: Print decoded GitHub OIDC claims and test exchange
         run: |
           TOKEN=$(curl -sLS \
             -H "User-Agent: actions/oidc-client" \
@@ -18,4 +18,9 @@ jobs:
             "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=jfrog-github" | jq -r .value)
           echo "$TOKEN" | cut -d '.' -f2 | tr '_-' '/+' \
             | awk '{ l=length($0)%4; if (l>0) print $0 substr("====",1,4-l); else print $0 }' \
-            | base64 -d | jq .
+            | base64 -d | jq '{sub, iss, aud, repository, ref}'
+          CODE=$(curl -sS -o /tmp/resp.json -w '%{http_code}' -X POST https://elinaf.jfrog.io/access/api/v1/oidc/token \
+            -H 'Content-Type: application/json' \
+            -d "$(jq -n --arg t "$TOKEN" '{grant_type:"urn:ietf:params:oauth:grant-type:token-exchange",subject_token_type:"urn:ietf:params:oauth:token-type:id_token",subject_token:$t,provider_name:"repro-generic"}')")
+          echo "EXCHANGE HTTP $CODE"
+          jq -r 'if .access_token then "access_token issued" else (.errors[0].message // "no token") end' /tmp/resp.json
