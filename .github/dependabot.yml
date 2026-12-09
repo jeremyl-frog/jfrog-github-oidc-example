@@ -1,0 +1,16 @@
+version: 2
+registries:
+  jfrog-maven:
+    type: maven-repository
+    url: https://elinaf.jfrog.io/artifactory/jl-libs-release
+    jfrog-oidc-provider-name: jeremyl-github
+    audience: jfrog-github
+    replaces-base: true
+
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: daily
+    registries:
+      - jfrog-maven
