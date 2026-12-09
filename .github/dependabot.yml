@@ -1,4 +1,4 @@
-version: 2 # repository-only
+version: 2 # sub-contains-repo
 registries:
   jfrog-maven:
     type: maven-repository
