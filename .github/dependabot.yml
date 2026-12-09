@@ -1,4 +1,4 @@
-version: 2
+version: 2 # bisect iss-only
 registries:
   jfrog-maven:
     type: maven-repository
