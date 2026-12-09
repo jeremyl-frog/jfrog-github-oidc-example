@@ -1,3 +1,4 @@
+# retrigger after permission fix
 version: 2
 registries:
   jfrog-maven:
