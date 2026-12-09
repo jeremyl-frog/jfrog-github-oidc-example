@@ -1,4 +1,4 @@
-version: 2 # sub-contains-repo
+version: 2 # sub-repo-prefix-exact-case
 registries:
   jfrog-maven:
     type: maven-repository
