@@ -1,4 +1,4 @@
-version: 2 # sub-ref-star-doublestar
+version: 2 # sub-prefix-doublestar
 registries:
   jfrog-maven:
     type: maven-repository
