@@ -1,4 +1,4 @@
-# retrigger after permission fix
+# retrigger 2 after priority1 mapping
 version: 2
 registries:
   jfrog-maven:
