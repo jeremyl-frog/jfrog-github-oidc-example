@@ -19,7 +19,7 @@ jobs:
           echo "$TOKEN" | cut -d '.' -f2 | tr '_-' '/+' \
             | awk '{ l=length($0)%4; if (l>0) print $0 substr("====",1,4-l); else print $0 }' \
             | base64 -d | jq '{sub, iss, aud, repository, ref}'
-          CODE=$(curl -sS -o /tmp/resp.json -w '%{http_code}' -X POST https://elinaf.jfrog.io/access/api/v1/oidc/token \
+          CODE=$(curl -sS -o /tmp/resp.json -w '%{http_code}' -X POST https://<JFROG_HOST>/access/api/v1/oidc/token \
             -H 'Content-Type: application/json' \
             -d "$(jq -n --arg t "$TOKEN" '{grant_type:"urn:ietf:params:oauth:grant-type:token-exchange",subject_token_type:"urn:ietf:params:oauth:token-type:id_token",subject_token:$t,provider_name:"repro-generic"}')")
           echo "EXCHANGE HTTP $CODE"
