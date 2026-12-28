@@ -46,26 +46,6 @@ jobs:
           echo "Decoded OIDC claims:"
           echo "$PAYLOAD"
           echo "$PAYLOAD" > "$OIDC_CLAIMS_PATH"
-          echo "---- OIDC CLAIMS FILE VERIFICATION ----"
-
-          echo "Configured path: $OIDC_CLAIMS_PATH"
-
-          if [ -f "$OIDC_CLAIMS_PATH" ]; then
-            echo "File exists: YES"
-            echo "File size:"
-            wc -c < "$OIDC_CLAIMS_PATH"
-
-            echo "First 3 lines:"
-            head -3 "$OIDC_CLAIMS_PATH"
-
-            echo "Last modified:"
-            stat -f "%Sm" "$OIDC_CLAIMS_PATH"
-          else
-            echo "File exists: NO"
-            exit 1
-          fi
-
-          echo "---------------------------------------"
 
       - name: Exchange OIDC token for JFrog access token
         env:
