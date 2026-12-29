@@ -9,13 +9,13 @@ jobs:
   build:
     runs-on: self-hosted
     env:
-      OIDC_TOKEN_PATH: ${{ secrets.OIDC_TOKEN_PATH }}
+      OIDC_TOKEN_PATH: ${{ secrets.OIDC_TOKEN_PATH }} # desired path to write the Github token on the runner host  
       OIDC_AUDIENCE: 'jfrog-github'         # must match your JFrog OIDC audience
       OIDC_PROVIDER: 'jeremyl-github'         # must match the provider configured in JFrog
       JF_URL: ${{ secrets.CLOUD_JF_URL }}   # GitHub Actions secret for your JFrog base URL
       JF_REPO: 'jl-ci-releases'             # your Artifactory repo key
-      TOKEN_PAYLOAD_PATH: ${{ secrets.ACCESS_TOKEN_PAYLOAD_PATH }}
-      OIDC_CLAIMS_PATH: ${{ secrets.OIDC_CLAIMS_PATH }}
+      TOKEN_PAYLOAD_PATH: ${{ secrets.ACCESS_TOKEN_PAYLOAD_PATH }} # desired path to write the Jfrog token payload on the runner host
+      OIDC_CLAIMS_PATH: ${{ secrets.OIDC_CLAIMS_PATH }} # desired path to write the decoded Github token claims on the runner host
 
     steps:
       - name: Checkout
